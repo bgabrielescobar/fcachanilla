@@ -53,20 +53,27 @@ function formatMins(total){
   const m = total % 60;
   const period = h24 >= 12 ? 'PM' : 'AM';
   const h12 = h24 % 12 || 12;
-  return `${h12}:${String(m).padStart(2,'0')} ${period}`;
+  return m === 0 ? `${h12}:00 ${period}` : `${h12}:${String(m).padStart(2,'0')} ${period}`;
 }
 
 function scheduleStatus(blocks, mins){
   for (const b of blocks){
     if (mins >= b.open && mins < b.close){
-      return { open: true, detail: `Cierra ${formatMins(b.close)}` };
+      return { open: true, detail: `hasta ${formatMins(b.close)}` };
     }
   }
   const nextToday = blocks.find(b => mins < b.open);
   if (nextToday){
-    return { open: false, detail: `Abre hoy ${formatMins(nextToday.open)}` };
+    return { open: false, detail: `abre ${formatMins(nextToday.open)}` };
   }
-  return { open: false, detail: `Abre mañana ${formatMins(blocks[0].open)}` };
+  return { open: false, detail: `abre mañana ${formatMins(blocks[0].open)}` };
+}
+
+function renderStatusEl(el, state, openLabel, closedLabel){
+  el.classList.toggle('is-open', state.open);
+  el.classList.toggle('is-closed', !state.open);
+  const label = state.open ? openLabel : closedLabel;
+  el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-label">${label}</span><span class="status-sep" aria-hidden="true">·</span><span class="status-detail">${state.detail}</span>`;
 }
 
 function updateLiveStoreInfo(){
@@ -78,20 +85,22 @@ function updateLiveStoreInfo(){
     promoEl.textContent = STORE_CONFIG.dailyPromos[day];
   }
 
-  // 2. Live Open/Closed badges (pharmacy + clinic)
+  // 2. Live Open/Closed indicators (navbar + schedule cards)
   const pharm = scheduleStatus(STORE_CONFIG.pharmacyHours, mins);
   const clinic = scheduleStatus(STORE_CONFIG.clinicHours, mins);
 
   document.querySelectorAll('[data-status="pharmacy"]').forEach(el => {
-    el.classList.toggle('is-open', pharm.open);
-    el.classList.toggle('is-closed', !pharm.open);
-    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><strong>Farmacia ${pharm.open ? 'abierta' : 'cerrada'}</strong> · ${pharm.detail}`;
+    const isCompact = el.dataset.statusMode === 'compact';
+    renderStatusEl(
+      el,
+      pharm,
+      isCompact ? 'Abierta' : 'Abierta ahora',
+      isCompact ? 'Cerrada' : 'Cerrada'
+    );
   });
 
   document.querySelectorAll('[data-status="clinic"]').forEach(el => {
-    el.classList.toggle('is-open', clinic.open);
-    el.classList.toggle('is-closed', !clinic.open);
-    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><strong>Consultorio ${clinic.open ? 'abierto' : 'cerrado'}</strong> · ${clinic.detail}`;
+    renderStatusEl(el, clinic, 'Abierto ahora', 'Cerrado');
   });
 }
 

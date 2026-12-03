@@ -172,3 +172,74 @@ if (searchForm){
   const items = ids.map(id => meds.find(m => m.id === id)).filter(Boolean);
   featured.innerHTML = items.map(cardHTML).join('');
 })();
+
+/* ---------- FAQ smooth accordion animation ---------- */
+(function initFaqAccordion(){
+  const items = document.querySelectorAll('.faq__item');
+  if (!items.length || typeof Element.prototype.animate !== 'function') return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  items.forEach(details => {
+    const summary = details.querySelector('summary');
+    const body = details.querySelector('.faq__body');
+    if (!summary || !body) return;
+
+    let anim = null;
+    let isClosing = false;
+    let isExpanding = false;
+
+    const cleanup = openState => {
+      details.open = openState;
+      anim = null;
+      isClosing = false;
+      isExpanding = false;
+      details.classList.remove('is-closing', 'is-expanding');
+      details.style.height = '';
+      details.style.overflow = '';
+    };
+
+    const shrink = () => {
+      isClosing = true;
+      details.classList.add('is-closing');
+      const startHeight = `${details.offsetHeight}px`;
+      const endHeight = `${summary.offsetHeight}px`;
+      if (anim) anim.cancel();
+      details.style.overflow = 'hidden';
+      anim = details.animate(
+        { height: [startHeight, endHeight] },
+        { duration: 260, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+      );
+      anim.onfinish = () => cleanup(false);
+      anim.oncancel = () => { isClosing = false; details.classList.remove('is-closing'); };
+    };
+
+    const expand = () => {
+      isExpanding = true;
+      details.classList.add('is-expanding');
+      const startHeight = `${details.offsetHeight}px`;
+      details.open = true;
+      requestAnimationFrame(() => {
+        const endHeight = `${summary.offsetHeight + body.offsetHeight}px`;
+        if (anim) anim.cancel();
+        details.style.overflow = 'hidden';
+        anim = details.animate(
+          { height: [startHeight, endHeight] },
+          { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+        anim.onfinish = () => cleanup(true);
+        anim.oncancel = () => { isExpanding = false; details.classList.remove('is-expanding'); };
+      });
+    };
+
+    summary.addEventListener('click', e => {
+      if (reducedMotion) return;
+      e.preventDefault();
+      if (isClosing || !details.open){
+        details.style.height = `${details.offsetHeight}px`;
+        expand();
+      } else if (isExpanding || details.open){
+        shrink();
+      }
+    });
+  });
+})();

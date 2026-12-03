@@ -34,7 +34,15 @@
         target="_blank"
         rel="noopener noreferrer"
       >
-        📄 Cotizar receta
+        <span class="header__rx-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+        </span>
+        <span>Cotizar receta</span>
       </a>
     </div>
     <nav class="nav" aria-label="Navegación principal">
@@ -47,8 +55,8 @@
           <li><a href="index.html#quienes-somos">Quiénes Somos</a></li>
           <li><a href="index.html#localizanos">Localízanos</a></li>
         </ul>
-        <span class="status-pill status-pill--nav" data-status="pharmacy" aria-live="polite">
-          <span class="status-dot" aria-hidden="true"></span>Horario: 8:00 AM – 10:00 PM
+        <span class="status-badge status-badge--nav" data-status="pharmacy" data-status-mode="compact" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span><span class="status-label">Horario</span><span class="status-sep" aria-hidden="true">·</span><span class="status-detail">8:00 AM – 10:00 PM</span>
         </span>
       </div>
     </nav>
