@@ -1,34 +1,36 @@
-IMÁGENES QUE DEBES COLOCAR EN ESTA CARPETA
-==========================================
+IMÁGENES DEL PROYECTO — FARMACIAS CACHANILLA
+============================================
 
-Guarda aquí las imágenes que compartiste, con EXACTAMENTE estos nombres
-(así las muestra la página sin que cambies nada del código):
+Esta carpeta contiene los recursos visuales locales del sitio web.
+Para ver la guía completa paso a paso sobre cómo editar banners,
+productos y marcas, consulta la carpeta /docs del repositorio.
 
-1. logo.png
-   -> El logo de "Farmacias Cachanilla" (el de fondo blanco).
-      Recomendado: PNG con fondo transparente.
+ARCHIVOS PRINCIPALES EN /images
+-------------------------------
+1. fcachanilla.png
+   -> Logo principal que se muestra en el encabezado y pie de página.
+      Si este archivo falla al cargar, el sitio usa automáticamente
+      images/logo.svg como respaldo.
 
-2. promo-rovemax.jpg
-   -> El cartel de ROVEMAX (Diosmina · Hesperidina).
+2. logo.svg
+   -> Versión vectorial de respaldo del logo de Farmacias Cachanilla.
 
-3. promo-viernes.jpg
-   -> El cartel "VIERNES DE DISLIPIDEMIA" (Atorvastatina / Rosuvastatina).
+3. banner/
+   -> Imágenes del carrusel de promociones, "Quiénes Somos" y horarios:
+      - 6cffe744-...png, 8ad12cfd-...png, etc. -> Slides del carrusel
+      - quienes-somos.png -> Tarjeta gráfica de la sección Quiénes Somos
+      - hconsulta.png     -> Tarjeta de horario de consultorio
+      - fhorario.png      -> Tarjeta de horario de farmacia
+      Nota: Si hconsulta.png o fhorario.png tienen teléfonos impresos
+      en el diseño gráfico, reemplaza esas imágenes al actualizar los
+      números de contacto.
 
-4. promo-jueves.jpg
-   -> El cartel "JUEVES DE OFERTAS EXCLUSIVAS" (Kit Hidratación $49).
+IMÁGENES DE MEDICAMENTOS Y MARCAS
+---------------------------------
+- Las fotos reales de pastillas/tabletas/cápsulas de cada medicamento
+  se configuran en medicines.json y data-medicines.js.
+- Los logos de laboratorios (Pfizer, Bayer, Sanofi, etc.) se cargan
+  desde main.js.
 
-5. promo-consultorios.jpg
-   -> El cartel "VISITA NUESTROS CONSULTORIOS Y FARMACIA".
-
-CÓMO GUARDARLAS
----------------
-- Desde el chat, haz clic derecho sobre cada imagen > "Guardar imagen como…"
-- Guárdala en esta carpeta (images) con el nombre indicado arriba.
-- Si una imagen es .png en lugar de .jpg (o al revés), cambia la
-  extensión en el archivo index.html para que coincida.
-
-MARCAS
-------
-Los logos de las marcas (Pfizer, Bayer, Sanofi, etc.) se cargan
-automáticamente desde internet en script.js. Si quieres usar tus propias
-imágenes, colócalas aquí y edita la lista "brands" en script.js.
+Consulta docs/03-como-agregar-y-editar-medicamentos.md y
+docs/04-personalizacion-y-configuracion.md para instrucciones detalladas.

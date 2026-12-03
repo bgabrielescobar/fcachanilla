@@ -4,7 +4,7 @@
    - Shopping cart that is sent as a WhatsApp order.
 =================================================================== */
 
-const WA = '526863495716'; // Pharmacy WhatsApp number
+const WA = '526865550100'; // Fictional pharmacy WhatsApp number (replace with real number before going live)
 
 /* ---------- Load data ---------- */
 async function loadMedicines(){
@@ -32,9 +32,9 @@ function productImg(med, variant=0){
 }
 function viewsOf(med){
   const real = (med.images || []).slice();
-  const svgs = [svgImg(med,0), svgImg(med,1), svgImg(med,2)];
-  if(!real.length) return svgs;
-  return real.concat(svgs).slice(0, Math.max(3, real.length));
+  // Show only real pill/tablet photos when available; keep generated SVGs strictly as offline fallback
+  if(real.length) return real;
+  return [svgImg(med,0), svgImg(med,1), svgImg(med,2)];
 }
 function shade(hex, amt){
   const n = parseInt(hex.slice(1),16);

@@ -11,8 +11,8 @@
     "color": "#2456b8",
     "description": "Alivia el dolor leve a moderado (cabeza, muscular, dental) y reduce la fiebre. Una de las opciones más usadas y seguras para toda la familia cuando se toma según indicaciones.",
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Paracetamol_650.jpg/960px-Paracetamol_650.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tylenol_paracetamol_sustained_release_tablets%2C_Chinese_version_%2820221212120513%29.jpg/960px-Tylenol_paracetamol_sustained_release_tablets%2C_Chinese_version_%2820221212120513%29.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/e/e5/Paracetamol_acetaminophen_500_mg_pills.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Paracetamol_650.jpg/960px-Paracetamol_650.jpg"
     ]
   },
   {
@@ -28,8 +28,7 @@
     "description": "Antiinflamatorio no esteroideo para dolor e inflamación: muscular, articular, menstrual y dolor de cabeza. También ayuda a controlar la fiebre.",
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/200mg_ibuprofen_tablets.jpg/960px-200mg_ibuprofen_tablets.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Amneal_Pharmaceuticals_ibuprofen_tablets.jpg/960px-Amneal_Pharmaceuticals_ibuprofen_tablets.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Bottle_of_Ibuprofen_tablets_with_cap_removed_and_tablets_in_front.jpg/960px-Bottle_of_Ibuprofen_tablets_with_cap_removed_and_tablets_in_front.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Amneal_Pharmaceuticals_ibuprofen_tablets.jpg/960px-Amneal_Pharmaceuticals_ibuprofen_tablets.jpg"
     ]
   },
   {
@@ -44,8 +43,8 @@
     "color": "#c0392b",
     "description": "Indicado para dolor e inflamación prolongados como artritis, dolor de espalda y cólicos menstruales. Su efecto es más duradero que otros analgésicos.",
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Naproxen-250mg-16190835697216573249398282984232.jpg/960px-Naproxen-250mg-16190835697216573249398282984232.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/8/84/Naproxen.JPG"
+      "https://upload.wikimedia.org/wikipedia/commons/8/84/Naproxen.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Naproxen-250mg-16190835697216573249398282984232.jpg/960px-Naproxen-250mg-16190835697216573249398282984232.jpg"
     ]
   },
   {
@@ -61,8 +60,8 @@
     "description": "Reduce la producción de ácido en el estómago. Útil para acidez, reflujo y gastritis. Se recomienda tomar en ayunas para mejores resultados.",
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Omeprazol_Activis_capsules.jpg/960px-Omeprazol_Activis_capsules.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Omeprazol_Activis_bottle.jpg/960px-Omeprazol_Activis_bottle.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Omeprazol_2012-10-14-0782.jpg/960px-Omeprazol_2012-10-14-0782.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Omeprazol_2012-10-14-0782.jpg/960px-Omeprazol_2012-10-14-0782.jpg",
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Omeprazole_20mg.jpg?width=960"
     ]
   },
   {
@@ -77,7 +76,8 @@
     "color": "#8e44ad",
     "description": "Antihistamínico que alivia los síntomas de alergia: estornudos, comezón, ojos llorosos y congestión. No causa somnolencia en la mayoría de las personas.",
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Fortune_NT-Alergi_tablet_%28contains_Loratadine_10mg%29.jpg/960px-Fortune_NT-Alergi_tablet_%28contains_Loratadine_10mg%29.jpg"
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Fortune_NT-Alergi_tablet_%28contains_Loratadine_10mg%29.jpg/960px-Fortune_NT-Alergi_tablet_%28contains_Loratadine_10mg%29.jpg",
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Comprimidos_de_Loratadina.jpg?width=960"
     ]
   },
   {
@@ -92,8 +92,8 @@
     "color": "#2980b9",
     "description": "Antibiótico de amplio espectro para infecciones bacterianas respiratorias, urinarias y de piel. Su venta requiere receta médica; sigue siempre la indicación de tu doctor.",
     "images": [
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Amoxicillin_500mg_capsules_on_a_plate_%28Sandoz%29.jpg/960px-Amoxicillin_500mg_capsules_on_a_plate_%28Sandoz%29.jpg",
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Amoxicillin.JPG/960px-Amoxicillin.JPG"
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Medication_amoxycillin_capsule.JPG?width=960",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Amoxicillin_500mg_capsules_on_a_plate_%28Sandoz%29.jpg/960px-Amoxicillin_500mg_capsules_on_a_plate_%28Sandoz%29.jpg"
     ]
   },
   {
@@ -167,7 +167,9 @@
     "prescription": false,
     "color": "#1565c0",
     "description": "Solución rehidratante que repone electrolitos y líquidos perdidos por calor, ejercicio, diarrea o resaca. Disponible en varios sabores.",
-    "images": []
+    "images": [
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Effervescent_tablets_for_oral_rehydration_therapy_(1).JPG?width=960"
+    ]
   },
   {
     "id": "vitamina-c-1g",
@@ -180,6 +182,9 @@
     "prescription": false,
     "color": "#f39c12",
     "description": "Refuerza el sistema inmune y aporta antioxidantes. Tabletas efervescentes de fácil absorción, ideales en temporada de gripe y resfriados.",
-    "images": []
+    "images": [
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Vitamin_C_Tablets.jpg?width=960",
+      "https://commons.wikimedia.org/wiki/Special:FilePath/Vitamin_C_supplements_1.jpg?width=960"
+    ]
   }
 ]
