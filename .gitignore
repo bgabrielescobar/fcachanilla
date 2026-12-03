@@ -1,0 +1,10 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & local AI tool settings
+.vscode/
+.idea/
+.claude/settings.local.json
+*.log

@@ -1,5 +1,5 @@
 /* ===================================================================
-   Medicines catalog + product detail
+   Medicines catalog + product detail + cart
 =================================================================== */
 
 /* ---------- List ---------- */
@@ -24,6 +24,7 @@
   display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
 }
 .empty{ grid-column:1/-1; text-align:center; color:var(--muted); padding:40px 0; }
+.empty__btn{ display:inline-block; margin-top:16px; }
 
 /* Product card */
 .card{
@@ -49,8 +50,6 @@
 .card__price{ display:flex; align-items:baseline; gap:8px; margin-top:auto; }
 .card__price strong{ font-family:'Poppins',sans-serif; font-weight:800; font-size:1.4rem; color:var(--navy); }
 .card__price s{ color:#9aa4b8; font-size:.9rem; }
-.card__cta{ margin-top:10px; font-family:'Poppins',sans-serif; font-weight:600;
-  font-size:.9rem; color:var(--gold-dark); }
 .card__add{
   margin:0 14px 14px; padding:11px 14px; border:none; cursor:pointer;
   background:var(--navy); color:#fff; border-radius:50px;
@@ -107,6 +106,7 @@
 .btn--ghost:hover{ border-color:var(--blue); color:var(--blue); }
 .btn--add{ background:var(--navy); color:#fff; border:none; cursor:pointer; }
 .btn--add:hover{ background:var(--blue); transform:translateY(-2px); }
+.btn--add.added{ background:var(--green); }
 .pd__note{ color:#9aa4b8; font-size:.85rem; }
 
 /* ===================================================================
@@ -165,6 +165,11 @@
 .citem__line{ font-family:'Poppins',sans-serif; font-weight:800; color:var(--navy); white-space:nowrap; }
 
 .cart__foot{ padding:18px 20px; border-top:1px solid var(--line); }
+.cart__rx-warn{
+  background:#fff4e0; color:var(--gold-dark); border:1px solid #f3d9a8;
+  border-radius:10px; padding:8px 12px; margin-bottom:12px;
+  font-family:'Nunito',sans-serif; font-weight:700; font-size:.82rem; line-height:1.4;
+}
 .cart__total{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
 .cart__total span{ color:var(--muted); }
 .cart__total strong{ font-family:'Poppins',sans-serif; font-size:1.6rem; color:var(--navy); }

@@ -3,17 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16357e" />
     <title>Farmacias Cachanilla · La receta indicada para ti</title>
     <meta
       name="description"
       content="Farmacias Cachanilla en Mexicali, B.C. Medicamentos de calidad, promociones todos los días y atención personalizada. La receta indicada para ti."
     />
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
 
-    <!-- Fonts: Poppins, Inter, Nunito -->
+    <!-- Fonts: Poppins, Inter, Nunito (trimmed to used weights) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -24,9 +26,9 @@
     <!-- ===== Top bar: Special Offers ===== -->
     <div class="topbar">
       <div class="topbar__inner">
-        <span class="topbar__icon">★</span>
+        <span class="topbar__icon" aria-hidden="true">★</span>
         <p>¡Ofertas Especiales, todos los días!</p>
-        <span class="topbar__icon">★</span>
+        <span class="topbar__icon" aria-hidden="true">★</span>
       </div>
     </div>
 
@@ -40,21 +42,18 @@
         >
           <img
             src="images/fcachanilla.png"
-            onerror="
-              this.onerror = null;
-              this.src = 'images/logo.svg';
-            "
+            data-fallback-src="images/logo.svg"
             alt="Farmacias Cachanilla"
             class="brand__logo"
           />
         </a>
 
-        <form class="search" role="search" onsubmit="return false;">
+        <form class="search" role="search">
           <input
             type="search"
             class="search__input"
             id="searchInput"
-            placeholder="Busca tu medicamento o producto de salud…"
+            placeholder="Busca tu medicamento, síntoma o marca…"
             autocomplete="off"
           />
           <button type="submit" class="search__btn" aria-label="Buscar">
@@ -67,6 +66,7 @@
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
+              aria-hidden="true"
             >
               <circle cx="11" cy="11" r="7"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -76,9 +76,15 @@
       </div>
 
       <!-- ===== Navbar ===== -->
-
       <nav class="nav" aria-label="Navegación principal">
-        <button class="nav__toggle" id="navToggle" aria-label="Abrir menú">
+        <button
+          type="button"
+          class="nav__toggle"
+          id="navToggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="navList"
+        >
           ☰
         </button>
         <ul class="nav__list" id="navList">
@@ -103,13 +109,13 @@
       </div>
 
       <!-- Main carousel -->
-      <div class="banner">
+      <div class="banner" tabindex="0" aria-roledescription="carrusel" aria-label="Promociones de la semana">
         <div class="banner__track" id="bannerTrack">
           <figure class="banner__slide">
             <img
               src="images/banner/6cffe744-ce53-4733-be3e-1de3a39f2cb5.png"
               alt="Hot Sale 15% de descuento en Farmacias Cachanilla"
-              loading="lazy"
+              fetchpriority="high"
             />
           </figure>
           <figure class="banner__slide">
@@ -117,6 +123,7 @@
               src="images/banner/8ad12cfd-c599-4c02-a518-614a03417644.png"
               alt="Lunes de Ofertas Exclusivas"
               loading="lazy"
+              decoding="async"
             />
           </figure>
           <figure class="banner__slide">
@@ -124,6 +131,7 @@
               src="images/banner/b4b0b1b1-4445-47c0-91e2-8fb23d825919.png"
               alt="Encuentra los medicamentos y productos para el cuidado de tu salud"
               loading="lazy"
+              decoding="async"
             />
           </figure>
           <figure class="banner__slide">
@@ -131,6 +139,7 @@
               src="images/banner/c88b5c48-6c72-4210-8915-53090e81ed5e.png"
               alt="Nuestro personal está listo para surtir tu receta"
               loading="lazy"
+              decoding="async"
             />
           </figure>
           <figure class="banner__slide">
@@ -138,21 +147,24 @@
               src="images/banner/e79104b1-02ad-48b0-a302-bc92f5e53a52.png"
               alt="Garnier SkinActive Agua Micelar Todo-en-1"
               loading="lazy"
+              decoding="async"
             />
           </figure>
         </div>
 
         <button
+          type="button"
           class="banner__nav banner__nav--prev"
           id="bannerPrev"
-          aria-label="Anterior"
+          aria-label="Promoción anterior"
         >
           ‹
         </button>
         <button
+          type="button"
           class="banner__nav banner__nav--next"
           id="bannerNext"
-          aria-label="Siguiente"
+          aria-label="Siguiente promoción"
         >
           ›
         </button>
@@ -209,6 +221,8 @@
           <img
             class="about__img"
             src="images/banner/quienes-somos.png"
+            loading="lazy"
+            decoding="async"
             alt="Calidad: medicamentos y suplementos confiables. Confianza: atención personalizada. Cercanía: visítanos en nuestras sucursales. Tu salud: es nuestra prioridad y misión."
           />
         </div>
@@ -220,11 +234,15 @@
       <img
         class="hours__img"
         src="images/banner/hconsulta.png"
+        loading="lazy"
+        decoding="async"
         alt="Horario Consulta: 9:00 AM – 3:00 PM y 5:00 PM – 9:00 PM, Lunes a Domingo, 686 555 0199."
       />
       <img
         class="hours__img"
         src="images/banner/fhorario.png"
+        loading="lazy"
+        decoding="async"
         alt="Horario Farmacia: 8:00 AM – 10:00 PM, Lunes a Domingo, 686 555 0100."
       />
     </section>
@@ -235,12 +253,11 @@
         <div class="footer__col">
           <img
             src="images/fcachanilla.png"
-            onerror="
-              this.onerror = null;
-              this.src = 'images/logo.svg';
-            "
+            data-fallback-src="images/logo.svg"
             alt="Farmacias Cachanilla"
             class="footer__logo"
+            loading="lazy"
+            decoding="async"
           />
           <p class="footer__tag">La receta indicada para ti</p>
           <p class="footer__addr">
@@ -249,14 +266,14 @@
           </p>
           <div class="footer__contact">
             <a href="tel:+526865550100">📞 686 555 0100</a>
-            <a href="https://wa.me/526865550100" target="_blank" rel="noopener"
+            <a href="https://wa.me/526865550100" target="_blank" rel="noopener noreferrer"
               >💬 WhatsApp</a
             >
           </div>
           <div class="footer__social">
             <a href="#" aria-label="Facebook">f</a>
             <a href="#" aria-label="Instagram">◎</a>
-            <a href="https://wa.me/526865550100" aria-label="WhatsApp">✆</a>
+            <a href="https://wa.me/526865550100" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">✆</a>
           </div>
         </div>
 
@@ -287,7 +304,7 @@
       class="whatsapp"
       href="https://wa.me/526865550100?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20promociones"
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
     >
       <svg

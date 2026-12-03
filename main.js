@@ -6,53 +6,105 @@
 
 /* ---------- Close the mobile menu when a link is chosen ---------- */
 const navList = document.getElementById('navList');
+const navToggle = document.getElementById('navToggle');
 if (navList) navList.addEventListener('click', e => {
-  if (e.target.tagName === 'A') navList.classList.remove('is-open');
+  if (e.target.tagName === 'A'){
+    navList.classList.remove('is-open');
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+  }
 });
 
-/* ---------- Active link based on scroll ---------- */
+/* ---------- Active link based on scroll (rAF-throttled) ---------- */
 const sections = ['inicio','promociones','medicamento','quienes-somos','localizanos'];
+const sectionEls = sections.map(id => [id, document.getElementById(id)]).filter(([, el]) => el);
 const navLinks = [...document.querySelectorAll('.nav__list a')];
-const onScroll = () => {
+let scrollTicking = false;
+
+const updateActiveNav = () => {
+  scrollTicking = false;
   let current = sections[0];
-  for (const id of sections){
-    const el = document.getElementById(id);
-    if (el && el.getBoundingClientRect().top <= 120) current = id;
+  for (const [id, el] of sectionEls){
+    if (el.getBoundingClientRect().top <= 120) current = id;
   }
   navLinks.forEach(a =>
     a.classList.toggle('is-active', a.getAttribute('href') === '#' + current));
 };
-window.addEventListener('scroll', onScroll, { passive:true });
+window.addEventListener('scroll', () => {
+  if (!scrollTicking){
+    scrollTicking = true;
+    requestAnimationFrame(updateActiveNav);
+  }
+}, { passive:true });
 
-/* ---------- Promotions carousel ---------- */
+/* ---------- Promotions carousel (with pause on hover, tab visibility & touch swipe) ---------- */
 const track = document.getElementById('bannerTrack');
-const slides = [...track.children];
+const banner = track ? track.closest('.banner') : null;
 const dotsBox = document.getElementById('bannerDots');
-let index = 0, timer;
 
-slides.forEach((_, i) => {
-  const dot = document.createElement('button');
-  dot.setAttribute('aria-label', 'Ir a la promoción ' + (i + 1));
-  if (i === 0) dot.classList.add('is-active');
-  dot.addEventListener('click', () => goTo(i));
-  dotsBox.appendChild(dot);
-});
-const dots = [...dotsBox.children];
+if (track && dotsBox && track.children.length){
+  const slides = [...track.children];
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0, timer = null, paused = false;
 
-function goTo(i){
-  index = (i + slides.length) % slides.length;
-  track.style.transform = `translateX(-${index * 100}%)`;
-  dots.forEach((d, n) => d.classList.toggle('is-active', n === index));
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Ir a la promoción ' + (i + 1));
+    if (i === 0) dot.classList.add('is-active');
+    dot.addEventListener('click', () => goTo(i));
+    dotsBox.appendChild(dot);
+  });
+  const dots = [...dotsBox.children];
+
+  function goTo(i){
+    index = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, n) => d.classList.toggle('is-active', n === index));
+    restart();
+  }
+  const next = () => goTo(index + 1);
+  const prev = () => goTo(index - 1);
+
+  const btnNext = document.getElementById('bannerNext');
+  const btnPrev = document.getElementById('bannerPrev');
+  if (btnNext) btnNext.addEventListener('click', next);
+  if (btnPrev) btnPrev.addEventListener('click', prev);
+
+  function stop(){ clearInterval(timer); timer = null; }
+  function restart(){
+    stop();
+    if (!paused && !prefersReducedMotion && !document.hidden){
+      timer = setInterval(next, 5000);
+    }
+  }
+
+  if (banner){
+    banner.addEventListener('mouseenter', () => { paused = true; stop(); });
+    banner.addEventListener('mouseleave', () => { paused = false; restart(); });
+    banner.addEventListener('focusin', () => { paused = true; stop(); });
+    banner.addEventListener('focusout', () => { paused = false; restart(); });
+    banner.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+
+    // Touch swipe for mobile devices
+    let touchStartX = 0;
+    banner.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive:true });
+    banner.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) (dx < 0 ? next : prev)();
+    }, { passive:true });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else restart();
+  });
+
   restart();
 }
-const next = () => goTo(index + 1);
-const prev = () => goTo(index - 1);
-
-document.getElementById('bannerNext').addEventListener('click', next);
-document.getElementById('bannerPrev').addEventListener('click', prev);
-
-function restart(){ clearInterval(timer); timer = setInterval(next, 5000); }
-restart();
 
 /* ---------- Brands we sell ---------- */
 /* Real (verified) logos served from Wikimedia Commons, with Clearbit as a
@@ -76,9 +128,10 @@ function createBrand(b){
   const img = document.createElement('img');
   img.alt = b.name;
   img.loading = 'lazy';
+  img.decoding = 'async';
   let i = 0;
   img.src = b.srcs[0];
-  img.onerror = () => {            // try the next source; otherwise show the name
+  img.onerror = () => {
     i++;
     if (i < b.srcs.length) img.src = b.srcs[i];
     else { card.textContent = b.name; }
@@ -88,27 +141,34 @@ function createBrand(b){
 }
 
 const brandsGrid = document.getElementById('brandsGrid');
-// Rendered twice so the carousel loops seamlessly with no jump
-[...brands, ...brands].forEach((b, idx) => {
-  const card = createBrand(b);
-  if (idx >= brands.length) card.setAttribute('aria-hidden', 'true'); // copy
-  brandsGrid.appendChild(card);
-});
+if (brandsGrid){
+  const frag = document.createDocumentFragment();
+  // Rendered twice so the carousel loops seamlessly with no jump
+  [...brands, ...brands].forEach((b, idx) => {
+    const card = createBrand(b);
+    if (idx >= brands.length) card.setAttribute('aria-hidden', 'true');
+    frag.appendChild(card);
+  });
+  brandsGrid.appendChild(frag);
+}
 
 /* ---------- Search box ---------- */
 const searchInput = document.getElementById('searchInput');
-const searchForm  = searchInput.closest('form');
-searchForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const q = searchInput.value.trim();
-  // Goes to the medicines catalog, filtering by the search term
-  window.location.href = 'medicines.html' + (q ? '?q=' + encodeURIComponent(q) : '');
-});
+const searchForm  = searchInput ? searchInput.closest('form') : null;
+if (searchForm){
+  searchForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = searchInput.value.trim();
+    window.location.href = 'medicines.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+  });
+}
 
 /* ---------- Featured medicines (4) ---------- */
-const featured = document.getElementById('featuredMeds');
-if (featured && window.MEDICINES && typeof cardHTML === 'function'){
+(async function initFeatured(){
+  const featured = document.getElementById('featuredMeds');
+  if (!featured || typeof cardHTML !== 'function') return;
+  const meds = await loadMedicines();
   const ids = ['paracetamol-500','ibuprofeno-400','omeprazol-20','naproxeno-250'];
-  const items = ids.map(id => window.MEDICINES.find(m => m.id === id)).filter(Boolean);
+  const items = ids.map(id => meds.find(m => m.id === id)).filter(Boolean);
   featured.innerHTML = items.map(cardHTML).join('');
-}
+})();
