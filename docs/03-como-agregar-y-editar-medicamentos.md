@@ -11,7 +11,7 @@ El catálogo tiene **dos archivos** que siempre deben tener exactamente los mism
 1. **`medicines.json`** — Fuente oficial que lee el sitio cuando corre en un servidor web (Live Server, GitHub Pages, Vercel, hosting).
 2. **`data-medicines.js`** — Copia en formato JavaScript (`window.MEDICINES = [...]`) para que la página siga funcionando si alguien abre `index.html` con doble clic (`file://`).
 
-> Si solo editas `medicines.json` y olvidas `data-medicines.js`, el carrito (`medById`) o la vista offline podrían mostrar precios viejos o no encontrar el producto nuevo.
+> Si solo editas `medicines.json` y olvidas `data-medicines.js`, la vista sin servidor local (`file://`) podría mostrar precios viejos o no encontrar el producto nuevo.
 
 ---
 
@@ -23,12 +23,14 @@ Cada medicamento es un objeto con las siguientes propiedades:
 |---|---|---|---|
 | `id` | `string` | Sí | Identificador único en minúsculas, sin espacios ni acentos. Se usa en la URL (`product.html?id=...`) y en el carrito. Ej: `"diclofenaco-100"` |
 | `name` | `string` | Sí | Nombre visible del medicamento y dosis. Ej: `"Diclofenaco 100 mg"` |
+| `activeIngredient` | `string` | Recomendado | Sustancia activa (principio activo) que se muestra en la tarjeta y en la ficha del producto, y permite buscar por compuesto. Ej: `"Diclofenaco sódico"` |
+| `aliases` | `string[]` | Opcional | Nombres comerciales equivalentes o síntomas comunes para ayudar al buscador (sin mostrarse como texto extra). Ej: `["Voltaren", "Cataflam", "dolor muscular"]` |
 | `brand` | `string` | Sí | Marca o laboratorio. Ej: `"Genérico"` o `"Bayer"` |
 | `category` | `string` | Sí | Categoría para los filtros. Si escribes una nueva, aparece automáticamente como chip en `medicines.html`. Ej: `"Antiinflamatorio (AINE)"` |
 | `price` | `number` | Sí | Precio actual (sin signo `$`, usa punto decimal). Ej: `49.50` |
-| `oldPrice` | `number` o `null` | Sí | Precio anterior si tiene descuento. El sitio calcula automáticamente el porcentaje (`-20%`). Pon `null` si no tiene oferta. |
+| `oldPrice` | `number` o `null` | Sí | Precio anterior si tiene descuento. El sitio calcula automáticamente el porcentaje (`-20%`) y lo incluye en el filtro **Solo ofertas**. Pon `null` si no tiene oferta. |
 | `presentation` | `string` | Sí | Contenido del empaque. Ej: `"Caja con 20 tabletas"` |
-| `prescription` | `boolean` | Sí | `true` si requiere receta médica (muestra etiqueta amarilla), `false` si es de venta libre (muestra etiqueta verde). |
+| `prescription` | `boolean` | Sí | `true` si requiere receta médica (muestra etiqueta amarilla, aviso de receta en carrito/detalle y botón para enviar foto de receta por WhatsApp), `false` si es de venta libre. |
 | `color` | `string` | Sí | Color hexadecimal usado solo si falla la imagen real y se muestra el SVG de respaldo. Ej: `"#2456b8"` |
 | `description` | `string` | Sí | Descripción breve y clara para el cliente. |
 | `images` | `string[]` | Sí | Lista de URLs o rutas locales con fotografías reales del producto (solo pastillas/tabletas/cápsulas). |
@@ -50,6 +52,8 @@ Supongamos que quieres agregar **Diclofenaco 100 mg**.
   {
     "id": "diclofenaco-100",
     "name": "Diclofenaco 100 mg",
+    "activeIngredient": "Diclofenaco sódico",
+    "aliases": ["Voltaren", "Cataflam", "lumbalgia", "dolor muscular"],
     "brand": "Genérico",
     "category": "Antiinflamatorio (AINE)",
     "price": 49.00,
@@ -67,7 +71,7 @@ Supongamos que quieres agregar **Diclofenaco 100 mg**.
 ### Paso 2: Copia el mismo producto a `data-medicines.js`
 1. Abre `data-medicines.js`.
 2. Pon una coma `,` al final del último elemento dentro de `window.MEDICINES = [ ... ];`.
-3. Agrega el mismo objeto con exactamente los mismos valores (`id`, `price`, `images`, etc.).
+3. Agrega el mismo objeto con exactamente los mismos valores (`id`, `activeIngredient`, `aliases`, `price`, `images`, etc.).
 
 ### Paso 3: Valida que no haya errores de sintaxis
 Un solo error (como olvidar una coma o dejar una coma sobrante antes de `]`) hará que el catálogo no cargue.
@@ -88,7 +92,8 @@ Puedes verificarlo rápidamente desde la terminal:
 ### Paso 4: Prueba en el navegador
 1. Recarga `medicines.html`.
 2. Verifica que el contador total haya subido en +1.
-3. Busca tu producto nuevo, entra a su detalle y agrégalo al carrito.
+3. Prueba buscarlo tanto por su nombre (`diclofenaco`), por sustancia activa o por alguno de sus `aliases` (ej. `voltaren`).
+4. Entra a su detalle, revisa que aparezcan los medicamentos relacionados abajo y agrégalo al carrito.
 
 ---
 
@@ -123,7 +128,7 @@ Todas las fotos del catálogo son **fotografías reales de pastillas, tabletas o
   * Bien: `"images": ["foto.jpg"]`
 * **Comillas simples en JSON:** En `medicines.json` siempre usa **comillas dobles `"`** tanto en las llaves como en los textos.
 * **IDs repetidos:** Si dos medicamentos tienen el mismo `id`, el carrito y `product.html` siempre abrirán el primero.
-* **Olvidar `data-medicines.js`:** Si agregaste un medicamento en `medicines.json` pero al presionar "Agregar" no aparece en el carrito, casi siempre es porque falta en `data-medicines.js` (`medById` lee de `window.MEDICINES`).
+* **Olvidar `data-medicines.js`:** Recuerda mantener ambos archivos iguales para que abrir el sitio directo con doble clic (`file://`) funcione igual que en internet.
 
 ---
 

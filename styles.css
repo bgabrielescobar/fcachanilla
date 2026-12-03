@@ -34,7 +34,7 @@ body{
 
 img{ max-width:100%; display:block; }
 a{ color:inherit; text-decoration:none; }
-a:focus-visible, button:focus-visible, input:focus-visible{
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:2px;
 }
@@ -50,7 +50,7 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
   max-width:1200px; margin:0 auto; padding:9px 20px;
   display:flex; align-items:center; justify-content:center; gap:14px;
   font-family:'Nunito', sans-serif; font-weight:800; letter-spacing:.4px;
-  font-size:.98rem; text-transform:uppercase;
+  font-size:.95rem; text-transform:uppercase; text-align:center;
 }
 .topbar__icon{ animation:twinkle 1.8s infinite ease-in-out; }
 @keyframes twinkle{ 0%,100%{opacity:1} 50%{opacity:.35} }
@@ -62,13 +62,13 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
 }
 .header__inner{
   max-width:1200px; margin:0 auto; padding:14px 20px;
-  display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
 }
 .brand__logo{ height:54px; width:auto; }
 
 /* Large minimalist search */
 .search{
-  flex:1; min-width:280px;
+  flex:1; min-width:240px;
   display:flex; align-items:center; gap:6px;
   background:#fff;
   border:1.5px solid var(--line);
@@ -82,11 +82,10 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
 }
 .search__input{
   flex:1; border:none; outline:none; background:transparent;
-  font-family:'Inter',sans-serif; font-size:1.05rem; color:var(--ink);
-  padding:11px 4px;
+  font-family:'Inter',sans-serif; font-size:1.02rem; color:var(--ink);
+  padding:10px 4px; min-width:0;
 }
 .search__input::placeholder{ color:#9aa4b8; }
-/* Minimalist button: icon only */
 .search__btn{
   flex:none; display:grid; place-items:center; cursor:pointer;
   width:44px; height:44px; border-radius:50%;
@@ -95,24 +94,56 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
 }
 .search__btn:hover{ background:var(--blue); color:#fff; transform:scale(1.05); }
 
+/* Header prescription CTA */
+.header__rx{
+  flex:none; display:inline-flex; align-items:center; gap:8px;
+  padding:11px 18px; border-radius:50px;
+  background:#e6f6ec; color:#1f7a4d; border:1.5px solid #b8e6c8;
+  font-family:'Poppins',sans-serif; font-weight:600; font-size:.92rem;
+  white-space:nowrap; transition:background .2s, color .2s, transform .15s;
+}
+.header__rx:hover{ background:#25d366; color:#fff; border-color:#25d366; transform:translateY(-1px); }
+
 /* ===== Navbar ===== */
 .nav{
   background:linear-gradient(90deg,var(--navy-dark),var(--navy));
 }
-.nav__list{
+.nav__inner{
   max-width:1200px; margin:0 auto; padding:0 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.nav__list{
   list-style:none; display:flex; gap:6px; flex-wrap:wrap;
 }
 .nav__list a{
   display:block; color:#dce6fb; font-family:'Poppins',sans-serif;
-  font-weight:500; font-size:.98rem; padding:14px 20px;
+  font-weight:500; font-size:.98rem; padding:14px 18px;
   border-bottom:3px solid transparent; transition:.2s;
 }
 .nav__list a:hover{ color:#fff; background:rgba(255,255,255,.08); }
 .nav__list a.is-active{ color:#fff; border-bottom-color:var(--gold); }
 .nav__toggle{
   display:none; background:none; border:none; color:#fff;
-  font-size:1.6rem; padding:12px 20px; cursor:pointer;
+  font-size:1.6rem; padding:10px 4px; cursor:pointer;
+}
+
+/* Live Open/Closed status pills */
+.status-pill{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 14px; border-radius:50px;
+  font-family:'Nunito',sans-serif; font-weight:700; font-size:.84rem;
+  background:#fff; color:var(--ink); border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.status-dot{
+  width:9px; height:9px; border-radius:50%; flex:none;
+  background:#9aa4b8;
+}
+.status-pill.is-open .status-dot{ background:#25d366; box-shadow:0 0 0 3px rgba(37,211,102,.25); }
+.status-pill.is-closed .status-dot{ background:#d9534f; box-shadow:0 0 0 3px rgba(217,83,79,.22); }
+.status-pill--nav{
+  background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.22);
+  box-shadow:none; font-size:.82rem; padding:6px 13px;
 }
 
 /* ===== Section headers ===== */
@@ -178,6 +209,24 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
 }
 .featured__all:hover{ color:var(--navy); }
 
+/* Prescription CTA callout */
+.rx-cta{
+  margin-top:40px; padding:28px 30px; border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--navy-dark),var(--navy));
+  color:#fff; box-shadow:var(--shadow);
+  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+}
+.rx-cta__text{ max-width:680px; }
+.rx-cta__kicker{
+  display:inline-block; margin-bottom:8px;
+  font-family:'Nunito',sans-serif; font-weight:800; font-size:.78rem;
+  text-transform:uppercase; letter-spacing:1px; color:var(--gold);
+}
+.rx-cta h3{ font-size:clamp(1.2rem,2.4vw,1.55rem); margin-bottom:8px; }
+.rx-cta p{ color:#dce6fb; font-size:.96rem; }
+.rx-cta p em{ color:#fff; font-style:normal; font-weight:600; }
+.rx-cta__btn{ flex:none; white-space:nowrap; }
+
 /* ===== Brands ===== */
 .brands{
   background:#fff; padding:60px 0;
@@ -231,10 +280,16 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
 .about__img{ width:100%; height:auto; display:block; border-radius:var(--radius); }
 
 /* ===== Schedule ===== */
-.hours{
+.hours-section{
   max-width:1000px; margin:0 auto 64px; padding:0 20px;
+  content-visibility:auto; contain-intrinsic-size:400px;
+}
+.hours-status{
+  display:flex; justify-content:center; gap:14px; flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.hours{
   display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center;
-  content-visibility:auto; contain-intrinsic-size:360px;
 }
 .hours__img{
   width:100%; height:auto; display:block;
@@ -244,10 +299,36 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
   .hours{ grid-template-columns:1fr; }
 }
 
+/* ===== FAQ ===== */
+.faq{
+  max-width:900px; margin:0 auto 70px; padding:0 20px;
+  content-visibility:auto; contain-intrinsic-size:520px;
+}
+.faq__list{ display:grid; gap:12px; }
+.faq__item{
+  background:#fff; border:1px solid var(--line); border-radius:14px;
+  box-shadow:var(--shadow-sm); overflow:hidden;
+}
+.faq__item summary{
+  list-style:none; cursor:pointer; padding:18px 22px;
+  font-family:'Poppins',sans-serif; font-weight:600; font-size:1rem; color:var(--navy);
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.faq__item summary::-webkit-details-marker{ display:none; }
+.faq__item summary::after{
+  content:'+'; font-size:1.4rem; font-weight:700; color:var(--blue);
+  line-height:1; transition:transform .2s;
+}
+.faq__item[open] summary::after{ content:'−'; color:var(--gold-dark); }
+.faq__item p{
+  padding:0 22px 18px; color:var(--muted); font-size:.96rem;
+  border-top:1px solid var(--line); padding-top:14px;
+}
+
 /* ===== Footer ===== */
 .footer{
   background:var(--navy-dark); color:#cdd8ef;
-  content-visibility:auto; contain-intrinsic-size:420px;
+  content-visibility:auto; contain-intrinsic-size:480px;
 }
 .footer__grid{
   max-width:1200px; margin:0 auto; padding:54px 20px;
@@ -267,6 +348,13 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
 .footer__social a:hover{ background:var(--gold); color:var(--navy-dark); }
 .footer__map{ border-radius:var(--radius); overflow:hidden; min-height:300px; box-shadow:var(--shadow); }
 .footer__map iframe{ display:block; height:100%; min-height:300px; }
+.footer__legal{
+  max-width:1200px; margin:0 auto; padding:18px 20px;
+  border-top:1px solid rgba(255,255,255,.12);
+  text-align:center; font-size:.84rem; color:#b8c7e6; line-height:1.6;
+}
+.footer__legal strong{ color:#fff; }
+.footer__creds{ margin-top:4px; font-size:.8rem; color:#96aad3; }
 .footer__bottom{
   border-top:1px solid rgba(255,255,255,.12); text-align:center;
   padding:18px 20px; font-size:.9rem;
@@ -293,12 +381,17 @@ h1,h2,h3,h4{ font-family:'Poppins', sans-serif; line-height:1.2; }
 @media (max-width:900px){
   .about__grid{ grid-template-columns:1fr; }
   .footer__grid{ grid-template-columns:1fr; }
+  .status-pill--nav{ display:none; }
 }
 @media (max-width:640px){
-  .header__inner{ gap:14px; }
-  .brand__logo{ height:44px; }
+  .header__inner{ gap:12px; }
+  .brand__logo{ height:42px; }
+  .header__rx{ width:100%; justify-content:center; }
+  .nav__inner{ padding:0 16px; }
   .nav__toggle{ display:block; }
-  .nav__list{ display:none; flex-direction:column; padding:0; }
+  .nav__list{ display:none; flex-direction:column; width:100%; padding:0; }
   .nav__list.is-open{ display:flex; }
-  .nav__list a{ padding:14px 20px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .nav__list a{ padding:14px 4px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .rx-cta{ padding:22px 20px; }
+  .rx-cta__btn{ width:100%; text-align:center; }
 }

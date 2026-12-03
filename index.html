@@ -23,16 +23,16 @@
     <link rel="stylesheet" href="catalog.css" />
   </head>
   <body>
-    <!-- ===== Top bar: Special Offers ===== -->
+    <!-- ===== Top bar: Dynamic promotion of the day ===== -->
     <div class="topbar">
       <div class="topbar__inner">
         <span class="topbar__icon" aria-hidden="true">★</span>
-        <p>¡Ofertas Especiales, todos los días!</p>
+        <p id="dailyPromo">¡Ofertas Especiales, todos los días!</p>
         <span class="topbar__icon" aria-hidden="true">★</span>
       </div>
     </div>
 
-    <!-- ===== Header: logo + large search ===== -->
+    <!-- ===== Header: logo + search + prescription CTA ===== -->
     <header class="header" id="inicio">
       <div class="header__inner">
         <a
@@ -53,7 +53,7 @@
             type="search"
             class="search__input"
             id="searchInput"
-            placeholder="Busca tu medicamento, síntoma o marca…"
+            placeholder="Busca medicamento, sustancia activa o síntoma…"
             autocomplete="off"
           />
           <button type="submit" class="search__btn" aria-label="Buscar">
@@ -73,27 +73,41 @@
             </svg>
           </button>
         </form>
+
+        <a
+          class="header__rx"
+          href="https://wa.me/526865550100?text=%C2%A1Hola%20Farmacias%20Cachanilla!%20%F0%9F%93%84%20Quiero%20cotizar%20y%20surtir%20mi%20receta%20m%C3%A9dica.%20Te%20env%C3%ADo%20la%20foto%20a%20continuaci%C3%B3n."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📄 Cotizar receta
+        </a>
       </div>
 
       <!-- ===== Navbar ===== -->
       <nav class="nav" aria-label="Navegación principal">
-        <button
-          type="button"
-          class="nav__toggle"
-          id="navToggle"
-          aria-label="Abrir menú"
-          aria-expanded="false"
-          aria-controls="navList"
-        >
-          ☰
-        </button>
-        <ul class="nav__list" id="navList">
-          <li><a href="#inicio" class="is-active">Inicio</a></li>
-          <li><a href="#promociones">Promociones</a></li>
-          <li><a href="medicines.html">Medicamento</a></li>
-          <li><a href="#quienes-somos">Quiénes Somos</a></li>
-          <li><a href="#localizanos">Localízanos</a></li>
-        </ul>
+        <div class="nav__inner">
+          <button
+            type="button"
+            class="nav__toggle"
+            id="navToggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="navList"
+          >
+            ☰
+          </button>
+          <ul class="nav__list" id="navList">
+            <li><a href="#inicio" class="is-active">Inicio</a></li>
+            <li><a href="#promociones">Promociones</a></li>
+            <li><a href="medicines.html">Medicamento</a></li>
+            <li><a href="#quienes-somos">Quiénes Somos</a></li>
+            <li><a href="#localizanos">Localízanos</a></li>
+          </ul>
+          <span class="status-pill status-pill--nav" data-status="pharmacy" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>Horario: 8:00 AM – 10:00 PM
+          </span>
+        </div>
       </nav>
     </header>
 
@@ -179,6 +193,27 @@
       <div class="catalog__grid" id="featuredMeds">
         <p class="empty">Cargando medicamentos…</p>
       </div>
+
+      <!-- Prescription WhatsApp CTA -->
+      <div class="rx-cta">
+        <div class="rx-cta__text">
+          <span class="rx-cta__kicker">Surtido rápido por WhatsApp</span>
+          <h3>¿Tienes receta médica? Mándanos una foto y te la cotizamos</h3>
+          <p>
+            No te preocupes por descifrar la letra del doctor: envíanos foto de tu
+            receta, te confirmamos precio y disponibilidad y solo pasas a recoger.
+            <em>Para antibióticos recuerda presentar tu receta física original al recoger.</em>
+          </p>
+        </div>
+        <a
+          class="btn btn--wa rx-cta__btn"
+          href="https://wa.me/526865550100?text=%C2%A1Hola%20Farmacias%20Cachanilla!%20%F0%9F%93%84%20Quiero%20cotizar%20y%20surtir%20mi%20receta%20m%C3%A9dica.%20Te%20env%C3%ADo%20la%20foto%20a%20continuaci%C3%B3n."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📄 Enviar foto de mi receta
+        </a>
+      </div>
     </section>
 
     <!-- ===== Brands we sell ===== -->
@@ -229,25 +264,104 @@
       </div>
     </section>
 
-    <!-- ===== Schedule ===== -->
-    <section class="hours">
-      <img
-        class="hours__img"
-        src="images/banner/hconsulta.png"
-        loading="lazy"
-        decoding="async"
-        alt="Horario Consulta: 9:00 AM – 3:00 PM y 5:00 PM – 9:00 PM, Lunes a Domingo, 686 555 0199."
-      />
-      <img
-        class="hours__img"
-        src="images/banner/fhorario.png"
-        loading="lazy"
-        decoding="async"
-        alt="Horario Farmacia: 8:00 AM – 10:00 PM, Lunes a Domingo, 686 555 0100."
-      />
+    <!-- ===== Schedule with live Open/Closed badges ===== -->
+    <section class="hours-section" aria-label="Horarios de atención">
+      <div class="hours-status">
+        <span class="status-pill" data-status="clinic" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>Consultorio: 9:00 AM – 3:00 PM y 5:00 PM – 9:00 PM
+        </span>
+        <span class="status-pill" data-status="pharmacy" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>Farmacia: 8:00 AM – 10:00 PM
+        </span>
+      </div>
+      <div class="hours">
+        <img
+          class="hours__img"
+          src="images/banner/hconsulta.png"
+          loading="lazy"
+          decoding="async"
+          alt="Horario Consulta: 9:00 AM – 3:00 PM y 5:00 PM – 9:00 PM, Lunes a Domingo, 686 555 0199."
+        />
+        <img
+          class="hours__img"
+          src="images/banner/fhorario.png"
+          loading="lazy"
+          decoding="async"
+          alt="Horario Farmacia: 8:00 AM – 10:00 PM, Lunes a Domingo, 686 555 0100."
+        />
+      </div>
     </section>
 
-    <!-- ===== Footer with map ===== -->
+    <!-- ===== Frequently Asked Questions ===== -->
+    <section class="faq" id="preguntas-frecuentes">
+      <div class="section-head">
+        <span class="section-head__kicker">Resolvemos tus dudas</span>
+        <h2 class="section-head__title">Preguntas frecuentes</h2>
+        <p class="section-head__sub">
+          Información útil sobre pedidos por WhatsApp, recetas, pagos y consultorio
+        </p>
+      </div>
+
+      <div class="faq__list">
+        <details class="faq__item" open>
+          <summary>¿Cómo funciona el pedido por WhatsApp?</summary>
+          <p>
+            Agrega tus medicamentos al carrito desde el catálogo y presiona
+            <strong>Enviar pedido por WhatsApp</strong> (o mándanos foto de tu receta).
+            Nuestro personal confirma existencias y total exacto para que solo pases
+            a pagar y recoger sin hacer filas.
+          </p>
+        </details>
+
+        <details class="faq__item">
+          <summary>¿Puedo pedir antibióticos o medicamentos que requieren receta?</summary>
+          <p>
+            Sí puedes enviarnos foto de tu receta por WhatsApp para cotizar y apartar tus
+            medicamentos. Por disposición sanitaria (COFEPRIS), al recoger en farmacia es
+            indispensable presentar la <strong>receta médica física original vigente</strong>
+            para su validación, sello o retención según corresponda.
+          </p>
+        </details>
+
+        <details class="faq__item">
+          <summary>¿Qué métodos de pago aceptan y emiten factura?</summary>
+          <p>
+            Aceptamos efectivo, tarjetas de débito y crédito, y transferencia bancaria en
+            sucursal. Si necesitas factura fiscal (CFDI), solicítala al momento de tu pago
+            con tu constancia de situación fiscal o datos fiscales del mes en curso.
+          </p>
+        </details>
+
+        <details class="faq__item">
+          <summary>¿Cuál es el horario del consultorio médico y se requiere cita?</summary>
+          <p>
+            Nuestro consultorio atiende de <strong>Lunes a Domingo de 9:00 AM a 3:00 PM
+            y de 5:00 PM a 9:00 PM</strong>. La atención es por orden de llegada; puedes
+            escribirnos por WhatsApp antes de venir para consultar tiempo estimado de espera.
+          </p>
+        </details>
+
+        <details class="faq__item">
+          <summary>¿Cuentan con servicio a domicilio?</summary>
+          <p>
+            Actualmente puedes apartar tu pedido por WhatsApp para recolección rápida en
+            sucursal y muy pronto también estaremos disponibles en plataformas de entrega
+            como DiDi. Escríbenos para consultar disponibilidad de envío en tu zona.
+          </p>
+        </details>
+
+        <details class="faq__item">
+          <summary>¿Aceptan cambios o devoluciones en medicamentos?</summary>
+          <p>
+            Por normativa sanitaria y para garantizar la seguridad, integridad y cadena de
+            conservación de todos nuestros pacientes, <strong>no se aceptan cambios ni
+            devoluciones en medicamentos</strong> una vez que han salido de la farmacia.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Footer with map & COFEPRIS legal notice ===== -->
     <footer class="footer" id="localizanos">
       <div class="footer__grid">
         <div class="footer__col">
@@ -289,6 +403,17 @@
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
         </div>
+      </div>
+
+      <div class="footer__legal">
+        <p>
+          <strong>Aviso sanitario (COFEPRIS):</strong> Consulte a su médico. No se automedique.
+          La venta de antibióticos y medicamentos controlados requiere presentar receta médica física vigente.
+        </p>
+        <p class="footer__creds">
+          Responsable Sanitario: Q.F.B. [Nombre por definir] · Céd. Prof. [0000000] ·
+          Aviso de Funcionamiento COFEPRIS: [Folio por definir]
+        </p>
       </div>
 
       <div class="footer__bottom">

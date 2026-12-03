@@ -1,6 +1,6 @@
 # 04 · Personalización y configuración
 
-Esta guía explica cómo adaptar el sitio para el negocio real: cambiar el número ficticio de teléfono/WhatsApp, actualizar colores, banners, productos destacados y ubicación en el mapa.
+Esta guía explica cómo adaptar el sitio para el negocio real: cambiar el número ficticio de teléfono/WhatsApp, datos legales de COFEPRIS, horarios automáticos, promociones del día, colores y banners.
 
 ---
 
@@ -10,10 +10,10 @@ Actualmente el proyecto usa números **ficticios** (`686 555 0100` para farmacia
 
 | Archivo | Qué cambiar | Para qué sirve |
 |---|---|---|
-| `store.js` | `const WA = '526865550100';` | Número al que llegan los pedidos del **carrito de compras**. |
-| `index.html` | Enlaces `tel:+526865550100`, `https://wa.me/526865550100`, textos visibles `686 555 0100` y los atributos `alt` de las imágenes de horarios. | Footer, botón flotante de WhatsApp y accesibilidad. |
-| `medicines.html` | Enlaces `tel:+526865550100` y `https://wa.me/526865550100` en el footer y el botón flotante. | Contacto desde la página del catálogo. |
-| `product.html` | Enlace `https://wa.me/526865550100` del botón flotante. | Contacto desde la vista de producto. |
+| `store.js` | `STORE_CONFIG.whatsapp: '526865550100'` | Número al que llegan los pedidos del **carrito** y el botón de **enviar receta** desde `product.html`. |
+| `index.html` | Enlaces `tel:+526865550100`, `https://wa.me/526865550100` (header, bloque de receta, footer y botón flotante), textos visibles y atributos `alt`. | Contacto general y envío de foto de receta. |
+| `medicines.html` | Enlaces `tel:+526865550100` y `https://wa.me/526865550100` (header, footer y botón flotante). | Contacto desde el catálogo. |
+| `product.html` | Enlaces `https://wa.me/526865550100` (header y botón flotante). | Contacto desde la vista de producto. |
 
 ### Formato correcto del número para WhatsApp (`wa.me`)
 * Solo dígitos: **código de país + lada + número** (sin `+`, sin espacios ni guiones).
@@ -26,7 +26,47 @@ Presiona `Ctrl + Shift + H` (Buscar y reemplazar en todos los archivos) para bus
 
 ---
 
-## 2. Cambiar los 4 medicamentos destacados del inicio
+## 2. Completar el Aviso Sanitario (COFEPRIS)
+
+En el pie de página de `index.html`, `medicines.html` y `product.html` existe el bloque `<div class="footer__legal">` con campos de ejemplo:
+
+```html
+Responsable Sanitario: Q.F.B. [Nombre por definir] · Céd. Prof. [0000000] ·
+Aviso de Funcionamiento COFEPRIS: [Folio por definir]
+```
+
+Antes de publicar la farmacia en producción, reemplaza esos corchetes por el nombre real del Responsable Sanitario, su cédula profesional y el número de Aviso de Funcionamiento / Licencia Sanitaria.
+
+---
+
+## 3. Editar horarios en vivo y promociones del día
+
+Todo se configura en el objeto `STORE_CONFIG` al inicio de **`store.js`**:
+
+```js
+const STORE_CONFIG = {
+  whatsapp: '526865550100',
+  timeZone: 'America/Tijuana', // Hora oficial de Mexicali / Baja California
+  pharmacyHours: [{ open: 8 * 60, close: 22 * 60 }], // 8:00 AM - 10:00 PM
+  clinicHours: [
+    { open: 9 * 60, close: 15 * 60 },  // 9:00 AM - 3:00 PM
+    { open: 17 * 60, close: 21 * 60 }, // 5:00 PM - 9:00 PM
+  ],
+  dailyPromos: {
+    0: '¡Domingo Familiar · Ofertas especiales todo el día!',
+    1: '¡Hoy es Lunes de Ofertas Exclusivas en Farmacias Cachanilla!',
+    // ...
+  },
+};
+```
+
+* Los horarios se escriben en **minutos desde medianoche** (ej: `8 * 60` = 8:00 AM, `22 * 60` = 10:00 PM).
+* El indicador de **Abierto / Cerrado** se actualiza automáticamente cada minuto usando la hora de Mexicali.
+* `dailyPromos` usa los días `0` (Domingo) a `6` (Sábado) para cambiar el texto de la barra dorada superior automáticamente.
+
+---
+
+## 4. Cambiar los 4 medicamentos destacados del inicio
 
 Los 4 productos que se muestran en la sección **Medicamentos destacados** de `index.html` se eligen en `main.js` (al final del archivo):
 
@@ -34,30 +74,20 @@ Los 4 productos que se muestran en la sección **Medicamentos destacados** de `i
 const ids = ['paracetamol-500','ibuprofeno-400','omeprazol-20','naproxeno-250'];
 ```
 
-Para mostrar otros productos, simplemente cambia esos textos por cualquier `id` válido que exista en `data-medicines.js`.
+Para mostrar otros productos, cambia esos textos por cualquier `id` válido que exista en `medicines.json` / `data-medicines.js`.
 
 ---
 
-## 3. Cambiar los banners del carrusel promocional
+## 5. Cambiar los banners del carrusel promocional
 
-1. Guarda tus nuevos banners en `images/banner/` con nombres claros (por ejemplo: `promo-lunes.png`).
-   * **Recomendación:** Usa imágenes horizontales y comprímelas para que pesen menos de 500 KB (así la página carga rápido en celular).
+1. Guarda tus nuevos banners en `images/banner/` con nombres claros (por ejemplo: `promo-lunes.webp`).
+   * **Recomendación:** Usa imágenes horizontales en formato WebP o JPEG optimizado (idealmente menores a 300 KB para carga rápida en móvil).
 2. Abre `index.html` y busca `<div class="banner__track" id="bannerTrack">`.
-3. Cada slide tiene esta estructura:
-   ```html
-   <figure class="banner__slide">
-     <img
-       src="images/banner/promo-lunes.png"
-       alt="Descripción de la promoción"
-       loading="lazy"
-     />
-   </figure>
-   ```
-4. Puedes agregar o quitar bloques `<figure>` libremente: `main.js` crea los puntos inferiores y ajusta la navegación automáticamente.
+3. Agrega o quita bloques `<figure class="banner__slide">`: `main.js` crea los puntos inferiores y ajusta la navegación automáticamente.
 
 ---
 
-## 4. Cambiar colores de la marca
+## 6. Cambiar colores de la marca
 
 Todos los colores principales están centralizados al inicio de `styles.css` dentro de `:root`:
 
@@ -72,31 +102,12 @@ Todos los colores principales están centralizados al inicio de `styles.css` den
 }
 ```
 
-Si cambias el código hexadecimal de `--navy` o `--gold`, **todo el sitio** (botones, encabezados, badges y carrito) se actualizará automáticamente sin tener que editar decenas de reglas CSS.
-
 ---
 
-## 5. Cambiar la dirección y el mapa de Google Maps
+## 7. Cambiar dirección, mapa y preguntas frecuentes (FAQ)
 
-1. Abre `index.html` y `medicines.html`.
-2. Actualiza el texto dentro de `<p class="footer__addr">`.
-3. Actualiza el atributo `src` del `<iframe>` del mapa reemplazando la dirección codificada después de `?q=`:
-   ```html
-   src="https://www.google.com/maps?q=TU+DIRECCION+AQUI&output=embed"
-   ```
-   *(Usa `+` en lugar de espacios).*
-
----
-
-## 6. Agregar o quitar marcas del carrusel de laboratorios
-
-En `main.js`, busca el arreglo `const brands = [ ... ]`. Cada elemento tiene un nombre y una lista de URLs de respaldo (`srcs`):
-
-```js
-{ name: 'Bayer', srcs: [wiki('f/f7/Logo_Bayer.svg'), clearbit('bayer.com')] }
-```
-
-Si las imágenes fallan, la tarjeta mostrará automáticamente el nombre de la marca como texto estilizado.
+* **Dirección y mapa:** Edita `<p class="footer__addr">` y el parámetro `?q=` del `<iframe>` de Google Maps en `index.html` y `medicines.html`.
+* **Preguntas frecuentes (FAQ):** Edita o agrega bloques `<details class="faq__item">` en la sección `#preguntas-frecuentes` de `index.html`.
 
 ---
 

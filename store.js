@@ -1,14 +1,99 @@
 /* ===================================================================
    Store — Farmacias Cachanilla (shared module used on every page)
+   - Store config (WhatsApp, Mexicali timezone, schedule, daily promos)
    - Data loading & in-memory cache (syncs medicines.json with cart)
    - Escaping, text normalization & product-image helpers
+   - Live Open/Closed status badges & daily promotion banner
    - Shopping cart persisted in localStorage and sent via WhatsApp
 =================================================================== */
 
 const STORE_CONFIG = {
   whatsapp: '526865550100', // Fictional pharmacy WhatsApp number (replace before going live)
+  timeZone: 'America/Tijuana', // Mexicali / Baja California border time
+  pharmacyHours: [{ open: 8 * 60, close: 22 * 60 }], // 8:00 AM - 10:00 PM
+  clinicHours: [
+    { open: 9 * 60, close: 15 * 60 },  // 9:00 AM - 3:00 PM
+    { open: 17 * 60, close: 21 * 60 }, // 5:00 PM - 9:00 PM
+  ],
+  dailyPromos: {
+    0: '¡Domingo Familiar · Ofertas especiales todo el día!',
+    1: '¡Hoy es Lunes de Ofertas Exclusivas en Farmacias Cachanilla!',
+    2: '¡Hoy es Martes de Diabetes · Descuentos en control de glucosa!',
+    3: '¡Hoy es Miércoles de Hipertensión · Cuida tu presión con descuento!',
+    4: '¡Hoy es Jueves de Ofertas Exclusivas · Aprovecha hoy!',
+    5: '¡Hoy es Viernes de Dislipidemia · Descuentos en colesterol!',
+    6: '¡Sábado de Salud · Promociones especiales en tienda y WhatsApp!',
+  },
 };
 const WA = STORE_CONFIG.whatsapp;
+
+/* ---------- Mexicali time, Open/Closed status & Daily promo ---------- */
+function getMexicaliClock(){
+  try{
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: STORE_CONFIG.timeZone,
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date());
+    const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+    const dayMap = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
+    const hour = Number(map.hour) % 24;
+    const minute = Number(map.minute);
+    return { day: dayMap[map.weekday] ?? new Date().getDay(), mins: hour * 60 + minute };
+  }catch(e){
+    const now = new Date();
+    return { day: now.getDay(), mins: now.getHours() * 60 + now.getMinutes() };
+  }
+}
+
+function formatMins(total){
+  const h24 = Math.floor(total / 60) % 24;
+  const m = total % 60;
+  const period = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 || 12;
+  return `${h12}:${String(m).padStart(2,'0')} ${period}`;
+}
+
+function scheduleStatus(blocks, mins){
+  for (const b of blocks){
+    if (mins >= b.open && mins < b.close){
+      return { open: true, detail: `Cierra ${formatMins(b.close)}` };
+    }
+  }
+  const nextToday = blocks.find(b => mins < b.open);
+  if (nextToday){
+    return { open: false, detail: `Abre hoy ${formatMins(nextToday.open)}` };
+  }
+  return { open: false, detail: `Abre mañana ${formatMins(blocks[0].open)}` };
+}
+
+function updateLiveStoreInfo(){
+  const { day, mins } = getMexicaliClock();
+
+  // 1. Dynamic promotion of the day in the top bar
+  const promoEl = document.getElementById('dailyPromo');
+  if (promoEl && STORE_CONFIG.dailyPromos[day]){
+    promoEl.textContent = STORE_CONFIG.dailyPromos[day];
+  }
+
+  // 2. Live Open/Closed badges (pharmacy + clinic)
+  const pharm = scheduleStatus(STORE_CONFIG.pharmacyHours, mins);
+  const clinic = scheduleStatus(STORE_CONFIG.clinicHours, mins);
+
+  document.querySelectorAll('[data-status="pharmacy"]').forEach(el => {
+    el.classList.toggle('is-open', pharm.open);
+    el.classList.toggle('is-closed', !pharm.open);
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><strong>Farmacia ${pharm.open ? 'abierta' : 'cerrada'}</strong> · ${pharm.detail}`;
+  });
+
+  document.querySelectorAll('[data-status="clinic"]').forEach(el => {
+    el.classList.toggle('is-open', clinic.open);
+    el.classList.toggle('is-closed', !clinic.open);
+    el.innerHTML = `<span class="status-dot" aria-hidden="true"></span><strong>Consultorio ${clinic.open ? 'abierto' : 'cerrado'}</strong> · ${clinic.detail}`;
+  });
+}
 
 /* ---------- Load & cache data ---------- */
 let _medicines = Array.isArray(window.MEDICINES) ? window.MEDICINES : [];
@@ -50,6 +135,7 @@ const normalizeText = s => String(s || '')
   .toLowerCase()
   .trim();
 const getParam = k => new URLSearchParams(location.search).get(k);
+const whatsappURL = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
 /* ---------- Product images ---------- */
 function productImg(med, variant=0){
@@ -118,6 +204,7 @@ function cardHTML(m){
       <div class="card__body">
         <span class="card__cat">${esc(m.category)}</span>
         <h3 class="card__name">${esc(m.name)}</h3>
+        ${m.activeIngredient?`<p class="card__ing">${esc(m.activeIngredient)}</p>`:''}
         <p class="card__pres">${esc(m.presentation)}</p>
         <div class="card__price"><strong>${money(m.price)}</strong>${m.oldPrice?`<s>${money(m.oldPrice)}</s>`:''}</div>
       </div>
@@ -173,7 +260,9 @@ function whatsappMessage(){
     const rxTag = m.prescription ? ' [Requiere receta]' : '';
     return `• ${r.qty} x ${m.name} (${m.presentation})${rxTag} — ${money(m.price*r.qty)}`;
   }).filter(Boolean);
-  const rxNote = hasRx ? `\n*Nota: Llevo receta médica para los medicamentos que la requieren.*\n` : '';
+  const rxNote = hasRx
+    ? `\n*Receta médica:* Envío foto de mi receta en este chat para validar disponibilidad y presentaré la receta física original al recoger.\n`
+    : '';
   return `¡Hola Farmacias Cachanilla! 🛒\n`+
          `Quiero hacer el siguiente pedido:\n\n`+
          `${lines.join('\n')}\n\n`+
@@ -204,7 +293,7 @@ function mountCart(){
       </header>
       <div class="cart__items" id="cartItems"></div>
       <footer class="cart__foot">
-        <p class="cart__rx-warn" id="cartRxWarn" hidden>⚠ Incluye medicamento(s) que requieren receta médica al recoger.</p>
+        <p class="cart__rx-warn" id="cartRxWarn" hidden>⚠ Incluye medicamento(s) con receta. Envía foto de tu receta por WhatsApp para confirmar existencias y recuerda llevar la <strong>receta física original</strong> al recoger.</p>
         <div class="cart__total"><span>Total estimado</span><strong id="cartTotal">$0.00</strong></div>
         <a class="btn btn--wa cart__send" id="cartSend" target="_blank" rel="noopener noreferrer">💬 Enviar pedido por WhatsApp</a>
         <button class="cart__clear" id="cartClear" type="button">Vaciar carrito</button>
@@ -292,7 +381,7 @@ function renderCart(){
   if(send){
     if(cart.length){
       send.classList.remove('is-disabled');
-      send.href = `https://wa.me/${WA}?text=${encodeURIComponent(whatsappMessage())}`;
+      send.href = whatsappURL(whatsappMessage());
     } else {
       send.classList.add('is-disabled');
       send.removeAttribute('href');
@@ -310,6 +399,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
       t.setAttribute('aria-expanded', String(open));
     });
   }
+  updateLiveStoreInfo();
+  setInterval(() => { if (!document.hidden) updateLiveStoreInfo(); }, 60000);
   mountCart();
 });
 

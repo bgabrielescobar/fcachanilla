@@ -2,6 +2,8 @@
   {
     "id": "paracetamol-500",
     "name": "Paracetamol 500 mg",
+    "activeIngredient": "Paracetamol (Acetaminofén)",
+    "aliases": ["Tempra", "Tylenol", "Mejoral", "fiebre", "dolor de cabeza"],
     "brand": "Genérico Intermex",
     "category": "Analgésico / Antipirético",
     "price": 28.50,
@@ -18,6 +20,8 @@
   {
     "id": "ibuprofeno-400",
     "name": "Ibuprofeno 400 mg",
+    "activeIngredient": "Ibuprofeno",
+    "aliases": ["Advil", "Motrin", "Actron", "inflamacion", "colicos"],
     "brand": "Genérico",
     "category": "Antiinflamatorio (AINE)",
     "price": 45.00,
@@ -34,6 +38,8 @@
   {
     "id": "naproxeno-250",
     "name": "Naproxeno 250 mg",
+    "activeIngredient": "Naproxeno sódico",
+    "aliases": ["Flanax", "Alliviax", "Febrax", "dolor muscular", "espalda"],
     "brand": "Genérico",
     "category": "Antiinflamatorio (AINE)",
     "price": 52.00,
@@ -50,6 +56,8 @@
   {
     "id": "omeprazol-20",
     "name": "Omeprazol 20 mg",
+    "activeIngredient": "Omeprazol",
+    "aliases": ["Genoprazol", "Losec", "Ulsen", "acidez", "gastritis", "reflujo", "agruras"],
     "brand": "Genérico",
     "category": "Gastrointestinal / IBP",
     "price": 38.00,
@@ -67,6 +75,8 @@
   {
     "id": "loratadina-10",
     "name": "Loratadina 10 mg",
+    "activeIngredient": "Loratadina",
+    "aliases": ["Clarityne", "Sensibit", "alergia", "estornudos", "ojos llorosos"],
     "brand": "Genérico",
     "category": "Antialérgico",
     "price": 42.00,
@@ -83,6 +93,8 @@
   {
     "id": "amoxicilina-500",
     "name": "Amoxicilina 500 mg",
+    "activeIngredient": "Amoxicilina trihidratada",
+    "aliases": ["Amoxil", "Penamox", "infeccion", "garganta", "antibiotico"],
     "brand": "Genérico",
     "category": "Antibiótico",
     "price": 89.00,
@@ -99,6 +111,8 @@
   {
     "id": "metformina-850",
     "name": "Metformina 850 mg",
+    "activeIngredient": "Clorhidrato de Metformina",
+    "aliases": ["Glucophage", "Dabex", "Predial", "diabetes", "glucosa", "azucar"],
     "brand": "Genérico",
     "category": "Antidiabético",
     "price": 55.00,
@@ -114,6 +128,8 @@
   {
     "id": "losartan-50",
     "name": "Losartán 50 mg",
+    "activeIngredient": "Losartán potásico",
+    "aliases": ["Cozaar", "Punab", "presion alta", "hipertension"],
     "brand": "Genérico",
     "category": "Antihipertensivo",
     "price": 68.00,
@@ -129,6 +145,8 @@
   {
     "id": "atorvastatina-20",
     "name": "Atorvastatina 20 mg",
+    "activeIngredient": "Atorvastatina cálcica",
+    "aliases": ["Lipitor", "colesterol", "trigliceridos", "dislipidemia"],
     "brand": "Genérico",
     "category": "Dislipidemia / Colesterol",
     "price": 95.00,
@@ -144,6 +162,8 @@
   {
     "id": "aspirina-protect-100",
     "name": "Aspirina Protect 100 mg",
+    "activeIngredient": "Ácido acetilsalicílico",
+    "aliases": ["AAS", "Aspirina", "corazon", "cardiovascular", "antiagregante"],
     "brand": "Bayer",
     "category": "Antiagregante",
     "price": 48.00,
@@ -159,6 +179,8 @@
   {
     "id": "electrolit-suero",
     "name": "Electrolit Suero 625 ml",
+    "activeIngredient": "Electrolitos orales (Sodio, Potasio, Glucosa)",
+    "aliases": ["Suero oral", "Pedialyte", "Suerox", "hidratacion", "calor", "diarrea"],
     "brand": "Pisa",
     "category": "Rehidratación",
     "price": 32.00,
@@ -174,6 +196,8 @@
   {
     "id": "vitamina-c-1g",
     "name": "Vitamina C 1 g",
+    "activeIngredient": "Ácido ascórbico (Vitamina C)",
+    "aliases": ["Redoxon", "Cecon", "defensas", "gripe", "resfriado", "inmune"],
     "brand": "Genérico",
     "category": "Suplemento / Vitaminas",
     "price": 60.00,

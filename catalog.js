@@ -9,34 +9,80 @@ async function initCatalog(){
   const meds = await loadMedicines();
   const searchBox = document.getElementById('catSearch');
   const chips = document.getElementById('catChips');
+  const quickFilters = document.getElementById('catQuickFilters');
   const counter = document.getElementById('catCount');
 
-  // Pre-compute accent-free search index (matches name, brand, category, presentation & symptoms/description)
+  // Pre-compute accent-free search index (name, active ingredient, commercial aliases, brand, category, presentation & symptoms)
   const indexed = meds.map(m => ({
     med: m,
-    haystack: normalizeText([m.name, m.category, m.brand, m.presentation, m.description].join(' ')),
+    haystack: normalizeText([
+      m.name,
+      m.activeIngredient || '',
+      (m.aliases || []).join(' '),
+      m.category,
+      m.brand,
+      m.presentation,
+      m.description,
+    ].join(' ')),
   }));
 
   const cats = ['Todos', ...new Set(meds.map(m => m.category))];
   let catFilter = 'Todos';
+  let onlyOffers = false;
+  let rxMode = 'all'; // 'all' | 'otc' | 'rx'
+
   chips.innerHTML = cats.map((c,i)=>
     `<button type="button" class="chip${i===0?' is-active':''}" data-cat="${esc(c)}" aria-pressed="${i===0?'true':'false'}">${esc(c)}</button>`).join('');
+
+  function syncQuickButtons(){
+    if(!quickFilters) return;
+    quickFilters.querySelectorAll('[data-qfilter]').forEach(btn => {
+      const f = btn.dataset.qfilter;
+      const active = (f === 'offers' && onlyOffers) || (f === 'otc' && rxMode === 'otc') || (f === 'rx' && rxMode === 'rx');
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function resetFilters(){
+    catFilter = 'Todos';
+    onlyOffers = false;
+    rxMode = 'all';
+    searchBox.value = '';
+    [...chips.children].forEach((c, i) => {
+      c.classList.toggle('is-active', i === 0);
+      c.setAttribute('aria-pressed', String(i === 0));
+    });
+    syncQuickButtons();
+    render();
+  }
 
   function render(){
     const rawQ = (searchBox.value || '').trim();
     const q = normalizeText(rawQ);
     const list = indexed.filter(({ med, haystack }) => {
       const okCat = catFilter === 'Todos' || med.category === catFilter;
+      const okOffer = !onlyOffers || Boolean(med.oldPrice);
+      const okRx = rxMode === 'all' || (rxMode === 'rx' ? med.prescription : !med.prescription);
       const okQ = !q || haystack.includes(q);
-      return okCat && okQ;
+      return okCat && okOffer && okRx && okQ;
     }).map(x => x.med);
 
     counter.textContent = `${list.length} producto${list.length!==1?'s':''}`;
-    grid.innerHTML = list.map(cardHTML).join('') ||
-      `<p class="empty">No se encontraron medicamentos para "${esc(rawQ)}".</p>`;
+    if(list.length){
+      grid.innerHTML = list.map(cardHTML).join('');
+    } else {
+      const msg = rawQ
+        ? `No se encontraron medicamentos para "${esc(rawQ)}" con los filtros seleccionados.`
+        : 'No hay medicamentos que coincidan con estos filtros.';
+      grid.innerHTML = `<div class="empty"><p>${msg}</p><button type="button" class="btn btn--ghost empty__btn" id="resetFiltersBtn">Limpiar filtros</button></div>`;
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      if(resetBtn) resetBtn.addEventListener('click', resetFilters);
+    }
   }
 
   searchBox.addEventListener('input', render);
+
   chips.addEventListener('click', e=>{
     const b = e.target.closest('.chip'); if(!b) return;
     catFilter = b.dataset.cat;
@@ -48,8 +94,21 @@ async function initCatalog(){
     render();
   });
 
+  if(quickFilters){
+    quickFilters.addEventListener('click', e => {
+      const b = e.target.closest('[data-qfilter]'); if(!b) return;
+      const f = b.dataset.qfilter;
+      if(f === 'offers') onlyOffers = !onlyOffers;
+      if(f === 'otc') rxMode = rxMode === 'otc' ? 'all' : 'otc';
+      if(f === 'rx')  rxMode = rxMode === 'rx'  ? 'all' : 'rx';
+      syncQuickButtons();
+      render();
+    });
+  }
+
   const q0 = getParam('q');
   if(q0){ searchBox.value = q0; }
+  if(getParam('ofertas') === '1'){ onlyOffers = true; syncQuickButtons(); }
   render();
 }
 
@@ -86,6 +145,22 @@ async function initProduct(){
       </div>`
     : '';
 
+  const rxWhatsAppLink = whatsappURL(
+    `¡Hola Farmacias Cachanilla! 📄 Quiero confirmar disponibilidad y cotizar ${med.name} (${med.presentation}) con mi receta médica. Te envío la foto a continuación.`
+  );
+
+  const rxBoxHTML = med.prescription
+    ? `<div class="pd__rxbox">
+         <p><strong>Venta con receta médica:</strong> Puedes enviarnos foto de tu receta por WhatsApp para validar existencias antes de venir. Al recoger tu pedido recuerda presentar la <strong>receta física original</strong>.</p>
+         <a class="btn btn--wa pd__rxbtn" href="${esc(rxWhatsAppLink)}" target="_blank" rel="noopener noreferrer">📄 Enviar foto de mi receta</a>
+       </div>`
+    : '';
+
+  // Related medicines (same category first, then fill up to 4 cards)
+  const sameCat = meds.filter(m => m.id !== med.id && m.category === med.category);
+  const others = meds.filter(m => m.id !== med.id && m.category !== med.category);
+  const related = [...sameCat, ...others].slice(0, 4);
+
   cont.innerHTML = `
     <nav class="pd__crumbs"><a href="medicines.html">‹ Volver a medicamentos</a></nav>
     <div class="pd">
@@ -96,6 +171,7 @@ async function initProduct(){
       <div class="pd__info">
         <span class="pd__cat">${esc(med.category)}</span>
         <h1 class="pd__name">${esc(med.name)}</h1>
+        ${med.activeIngredient?`<p class="pd__ing">Sustancia activa: <strong>${esc(med.activeIngredient)}</strong></p>`:''}
         <p class="pd__brand">Marca: <strong>${esc(med.brand)}</strong> · ${esc(med.presentation)}</p>
         ${med.prescription?'<span class="pd__rx">⚠ Requiere receta médica</span>':'<span class="pd__otc">✔ Venta libre</span>'}
         <div class="pd__pricebox">
@@ -105,13 +181,25 @@ async function initProduct(){
         </div>
         <h3 class="pd__h3">Descripción</h3>
         <p class="pd__desc">${esc(med.description)}</p>
+        ${rxBoxHTML}
         <div class="pd__actions">
           <button type="button" class="btn btn--add" data-add="${esc(med.id)}">🛒 Agregar al carrito</button>
           <a class="btn btn--ghost" href="medicines.html">Seguir viendo</a>
         </div>
-        <p class="pd__note">Las imágenes son ilustrativas. Consulta a tu médico antes de usar cualquier medicamento.</p>
+        <p class="pd__note">Las imágenes son ilustrativas. Consulte a su médico y no se automedique.</p>
       </div>
-    </div>`;
+    </div>
+    ${related.length ? `
+      <section class="related" aria-labelledby="relatedTitle">
+        <div class="featured__head">
+          <h2 class="gallery__title" id="relatedTitle">Medicamentos relacionados</h2>
+          <a class="featured__all" href="medicines.html">Ver catálogo ›</a>
+        </div>
+        <div class="catalog__grid">
+          ${related.map(cardHTML).join('')}
+        </div>
+      </section>
+    ` : ''}`;
 
   const main = document.getElementById('pdMain');
   cont.querySelectorAll('.pd__thumb').forEach(t=>{
