@@ -59,22 +59,3 @@ fcachanilla/
 
 ---
 
-## Guías paso a paso para desarrolladores Junior
-
-Si es tu primera vez trabajando en este proyecto (o en un proyecto web con Git), sigue las guías en orden:
-
-| # | Guía | ¿Qué aprenderás? |
-|---|---|---|
-| **01** | [Guía de inicio rápido](docs/01-guia-inicio-rapido.md) | Herramientas recomendadas, cómo clonar el repo, levantarlo en local y verificar que todo cargue sin errores. |
-| **02** | [Arquitectura y archivos](docs/02-arquitectura-y-archivos.md) | Cómo se conectan HTML, CSS, JS y JSON; cómo funciona el carrito con `localStorage` y las URLs con parámetros. |
-| **03** | [Cómo agregar y editar medicamentos](docs/03-como-agregar-y-editar-medicamentos.md) | Explicación de cada campo del catálogo, cómo usar fotos reales de pastillas y cómo validar que el JSON no tenga errores. |
-| **04** | [Personalización y configuración](docs/04-personalizacion-y-configuracion.md) | Cómo cambiar el número ficticio de WhatsApp/teléfono, colores, dirección, mapa, banners y destacados. |
-| **05** | [Flujo de Git y despliegue](docs/05-flujo-git-y-despliegue.md) | Buenas prácticas de ramas y commits para JR, y cómo publicar el sitio gratis en GitHub Pages o Vercel. |
-
----
-
-## Notas importantes antes de pasar a producción
-
-1. **Teléfonos ficticios en código:** Reemplaza `686 555 0100` (`526865550100`) en `store.js`, `index.html`, `medicines.html` y `product.html`.
-2. **Imágenes de horarios:** Los archivos `images/banner/hconsulta.png` y `images/banner/fhorario.png` son imágenes estáticas; si muestran teléfonos reales en el diseño, actualízalos con tu editor gráfico.
-3. **Sincronización de datos:** Si modificas `medicines.json`, actualiza también `data-medicines.js` para que el proyecto siga funcionando al abrirlo sin servidor local.
